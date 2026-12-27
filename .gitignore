@@ -1,0 +1,26 @@
+# macOS
+.DS_Store
+
+# 個人情報（メールアドレス・ユーザー名入りの絶対パス）を含むファイル
+fp-lib-table
+sym-lib-table
+*.dsn
+*.net
+
+# 認証情報
+.env
+.env.*
+*.pem
+*.key
+
+# KiCad: 個人設定・キャッシュ・バックアップ・一時ファイル
+*.kicad_prl
+fp-info-cache
+*-backups/
+*.kicad_pcb.kicad-save-*
+*.lck
+~*
+_autosave-*
+
+# FreeCAD バックアップ
+*.FCBak

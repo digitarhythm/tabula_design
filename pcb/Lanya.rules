@@ -1,0 +1,85 @@
+
+(rules PCB Lanya.dsn
+  (snap_angle 
+    fortyfive_degree
+  )
+  (autoroute_settings
+    (fanout off)
+    (autoroute on)
+    (postroute off)
+    (vias on)
+    (via_costs 50)
+    (plane_via_costs 5)
+    (start_ripup_costs 100)
+    (start_pass_no 1)
+    (layer_rule F.Cu
+      (active on)
+      (preferred_direction horizontal)
+      (preferred_direction_trace_costs 1.0)
+      (against_preferred_direction_trace_costs 6.1)
+    )
+    (layer_rule B.Cu
+      (active on)
+      (preferred_direction vertical)
+      (preferred_direction_trace_costs 1.0)
+      (against_preferred_direction_trace_costs 2.8)
+    )
+  )
+  (rule
+    (width 250.0)
+    (clearance 200.0)
+    (clearance 125.0 (type smd_to_turn_gap))
+    (clearance 50.0 (type smd))
+    (clearance 200.0 (type "kicad_default"))
+  )
+  (padstack "Via[0-1]_800:400_um"
+    (shape
+      (circle F.Cu 800.0 0.0 0.0)
+    )
+    (shape
+      (circle B.Cu 800.0 0.0 0.0)
+    )
+    (attach off)
+  )
+  (via 
+    "Via[0-1]_800:400_um" "Via[0-1]_800:400_um" default
+  )
+  (via 
+    "Via[0-1]_800:400_um-kicad_default" "Via[0-1]_800:400_um" "kicad_default"
+  )
+  (via_rule
+    default "Via[0-1]_800:400_um"
+  )
+  (via_rule
+    "kicad_default" "Via[0-1]_800:400_um-kicad_default"
+  )
+  (class default
+    PIN0 "Net-(D5-A)" "Net-(D4-A)" "Net-(D3-A)" "Net-(D1-A)" "Net-(D2-A)" "Net-(D6-A)" PIN1
+    "Net-(D9-A)" "Net-(D8-A)" "Net-(D10-A)" "Net-(D7-A)" PIN2 "Net-(D13-A)" "Net-(D12-A)" "Net-(D16-A)"
+    "Net-(D15-A)" "Net-(D17-A)" PIN3 "Net-(D20-A)" "Net-(D19-A)" "Net-(D18-A)" "Net-(D21-A)" PIN4
+    "Net-(D27-A)" "Net-(D28-A)" "Net-(D22-A)" "Net-(D26-A)" "Net-(D24-A)" PIN6 "Net-(D39-A)" PIN5
+    "Net-(D31-A)" "Net-(D23-A)" "Net-(D41-A)" "Net-(D29-A)" "Net-(D30-A)" "Net-(D34-A)" "Net-(D42-A)" "Net-(D33-A)"
+    "Net-(D32-A)" "Net-(D25-A)" "Net-(D38-A)" "Net-(D37-A)" "Net-(D40-A)" "Net-(D36-A)" "Net-(D2-K)" "Net-(D15-K)"
+    "Net-(D1-K)" RE01a RE01b "Net-(D12-K)" "Net-(D13-K)" "Net-(D10-K)" "Net-(D11-A)" "Net-(D11-K)"
+    "Net-(D14-A)" "Net-(D35-A)" JS16x JS16y
+    (clearance_class default)
+    (via_rule default)
+    (rule
+      (width 250.0)
+    )
+    (circuit 
+      (use_layer F.Cu B.Cu)
+    )
+  )
+  (class VCC/GND
+    GND "PWR_EN" "unconnected-(SW44-C-Pad3)" 3v3 JS16switch
+    (clearance_class "kicad_default")
+    (via_rule "kicad_default")
+    (rule
+      (width 500.0)
+    )
+    (circuit 
+      (use_layer F.Cu B.Cu)
+    )
+  )
+)
